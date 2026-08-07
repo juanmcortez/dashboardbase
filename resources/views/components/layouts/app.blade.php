@@ -18,6 +18,10 @@
                 <a href="{{ url('/') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
 
                 <div class="flex items-center gap-4 text-sm">
+                    <x-notifications.bell
+                        :notifications="auth()->user()->notifications()->latest()->limit(10)->get()"
+                        :unread-count="auth()->user()->unreadNotifications()->count()"
+                    />
                     <a href="{{ route('profile.edit') }}" class="underline underline-offset-4 hover:text-[#1b1b18] dark:hover:text-[#EDEDEC]">
                         {{ __('Profile') }}
                     </a>

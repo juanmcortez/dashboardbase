@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Profile\ProfileDetailsController;
 use App\Http\Controllers\Settings\AppSettingController;
@@ -14,6 +15,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/settings', [UserSettingController::class, 'edit'])->name('settings.edit');
     Route::patch('/settings', [UserSettingController::class, 'update'])->name('settings.update');
+
+    Route::patch('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
 });
 
 Route::middleware(['auth', 'can:manage-settings'])

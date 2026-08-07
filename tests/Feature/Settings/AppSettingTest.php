@@ -4,7 +4,7 @@ namespace Tests\Feature\Settings;
 
 use App\Models\Settings\AppSetting;
 use App\Models\Users\User;
-use Database\Seeders\RoleSeeder;
+use Database\Seeders\Roles\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
