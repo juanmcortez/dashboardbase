@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\StoreAppSettingRequest;
 use App\Http\Requests\Settings\UpdateAppSettingRequest;
 use App\Models\Settings\AppSetting;
+use App\Services\ActionLogs\ActionLogger;
 use App\Services\Settings\SettingsResolver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -32,7 +33,9 @@ class AppSettingController extends Controller
         $data['value'] = $resolver->serializeValue($data['value'] ?? null, $data['type']);
         $data['is_overridable'] = $request->boolean('is_overridable', true);
 
-        AppSetting::create($data);
+        $setting = AppSetting::create($data);
+
+        ActionLogger::log('app_setting.created', $setting);
 
         return redirect()
             ->route('admin.settings.index')
@@ -54,6 +57,8 @@ class AppSettingController extends Controller
 
         $appSetting->update($data);
 
+        ActionLogger::log('app_setting.updated', $appSetting);
+
         return redirect()
             ->route('admin.settings.index')
             ->with('status', 'app-setting-updated');
@@ -61,6 +66,10 @@ class AppSettingController extends Controller
 
     public function destroy(AppSetting $appSetting): RedirectResponse
     {
+        ActionLogger::log('app_setting.deleted', $appSetting, [
+            'key' => $appSetting->key,
+        ]);
+
         $appSetting->delete();
 
         return redirect()

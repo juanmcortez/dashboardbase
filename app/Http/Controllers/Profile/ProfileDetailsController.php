@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Addresses\UpdateAddressRequest;
 use App\Http\Requests\Demographics\UpdateDemographicsRequest;
 use App\Http\Requests\Phones\UpdatePhoneRequest;
+use App\Services\ActionLogs\ActionLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -41,6 +42,10 @@ class ProfileDetailsController extends Controller
 
             $demographics->phone()->updateOrCreate([], $phoneData);
         });
+
+        $user->load('demographics');
+
+        ActionLogger::log('profile.updated', $user->demographics ?? $user);
 
         return redirect()
             ->route('profile.edit')

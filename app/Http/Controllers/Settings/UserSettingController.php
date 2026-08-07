@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\UpdateUserSettingsRequest;
 use App\Models\Settings\AppSetting;
 use App\Models\Settings\UserSetting;
+use App\Services\ActionLogs\ActionLogger;
 use App\Services\Settings\SettingsResolver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -38,8 +39,9 @@ class UserSettingController extends Controller
     {
         $user = $request->user();
         $settings = $request->validated('settings', []);
+        $changedKeys = [];
 
-        DB::transaction(function () use ($user, $settings, $resolver): void {
+        DB::transaction(function () use ($user, $settings, $resolver, &$changedKeys): void {
             foreach ($settings as $key => $value) {
                 $appSetting = AppSetting::query()
                     ->where('key', $key)
@@ -53,10 +55,14 @@ class UserSettingController extends Controller
                 $serializedValue = $resolver->serializeValue($value, $appSetting->type);
 
                 if ($serializedValue === $appSetting->value) {
-                    UserSetting::query()
+                    $deleted = UserSetting::query()
                         ->where('user_id', $user->id)
                         ->where('key', $key)
                         ->delete();
+
+                    if ($deleted) {
+                        $changedKeys[] = $key;
+                    }
 
                     continue;
                 }
@@ -70,8 +76,16 @@ class UserSettingController extends Controller
                         'value' => $serializedValue,
                     ],
                 );
+
+                $changedKeys[] = $key;
             }
         });
+
+        if ($changedKeys !== []) {
+            ActionLogger::log('user_settings.updated', $user, [
+                'keys' => $changedKeys,
+            ]);
+        }
 
         return redirect()
             ->route('settings.edit')
