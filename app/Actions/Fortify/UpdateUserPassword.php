@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Models\Users\User;
+use App\Services\ActionLogs\ActionLogger;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -31,5 +32,7 @@ class UpdateUserPassword implements UpdatesUserPasswords
         $user->forceFill([
             'password' => Hash::make($input['password']),
         ])->save();
+
+        ActionLogger::log('user.password.updated', $user);
     }
 }
