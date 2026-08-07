@@ -3,7 +3,7 @@
 namespace Tests\Feature\Roles;
 
 use App\Models\Users\User;
-use Database\Seeders\RoleSeeder;
+use Database\Seeders\Roles\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
 use Spatie\Permission\Models\Permission;
