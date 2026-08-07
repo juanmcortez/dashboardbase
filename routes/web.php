@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActionLogs\ActionLogController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Profile\ProfileDetailsController;
@@ -29,4 +30,11 @@ Route::middleware(['auth', 'can:manage-settings'])
         Route::get('/settings/{appSetting}/edit', [AppSettingController::class, 'edit'])->name('settings.edit');
         Route::patch('/settings/{appSetting}', [AppSettingController::class, 'update'])->name('settings.update');
         Route::delete('/settings/{appSetting}', [AppSettingController::class, 'destroy'])->name('settings.destroy');
+    });
+
+Route::middleware(['auth', 'can:view-action-logs'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/action-logs', [ActionLogController::class, 'index'])->name('action-logs.index');
     });

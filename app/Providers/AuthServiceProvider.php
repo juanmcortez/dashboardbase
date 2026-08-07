@@ -14,5 +14,7 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::before(fn (User $user, string $ability) => $user->hasRole('superadmin') ? true : null);
+
+        Gate::define('view-action-logs', fn (User $user) => $user->hasRole('superadmin'));
     }
 }

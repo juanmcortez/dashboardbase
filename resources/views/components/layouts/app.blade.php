@@ -1,4 +1,4 @@
-@props(['title' => null])
+@props(['title' => null, 'wide' => false])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -14,7 +14,7 @@
     </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] dark:text-[#EDEDEC] antialiased min-h-screen">
         <header class="border-b border-[#e3e3e0] dark:border-[#3E3E3A] bg-white dark:bg-[#161615]">
-            <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div @class(['mx-auto px-6 py-4 flex items-center justify-between', 'max-w-4xl' => ! $wide, 'max-w-6xl' => $wide])>
                 <a href="{{ url('/') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
 
                 <div class="flex items-center gap-4 text-sm">
@@ -33,6 +33,11 @@
                             {{ __('Admin settings') }}
                         </a>
                     @endcan
+                    @can('view-action-logs')
+                        <a href="{{ route('admin.action-logs.index') }}" class="underline underline-offset-4 hover:text-[#1b1b18] dark:hover:text-[#EDEDEC]">
+                            {{ __('Action logs') }}
+                        </a>
+                    @endcan
                     <span class="text-[#706f6c] dark:text-[#A1A09A]">{{ auth()->user()->username }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -44,7 +49,7 @@
             </div>
         </header>
 
-        <main class="max-w-4xl mx-auto px-6 py-8">
+        <main @class(['mx-auto px-6 py-8', 'max-w-4xl' => ! $wide, 'max-w-6xl' => $wide])>
             {{ $slot }}
         </main>
     </body>

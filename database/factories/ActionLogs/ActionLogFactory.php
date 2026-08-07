@@ -3,7 +3,6 @@
 namespace Database\Factories\ActionLogs;
 
 use App\Models\ActionLogs\ActionLog;
-use App\Models\Demographics\Demographics;
 use App\Models\Users\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -21,9 +20,9 @@ class ActionLogFactory extends Factory
     {
         return [
             'actor_id' => User::factory(),
-            'action' => fake()->randomElement(['demographics.updated', 'profile.updated', 'settings.updated']),
-            'subject_type' => Demographics::class,
-            'subject_id' => Demographics::factory(),
+            'action' => fake()->randomElement(['auth.login', 'profile.updated', 'user.password.updated']),
+            'subject_type' => User::class,
+            'subject_id' => User::factory(),
             'properties' => ['field' => fake()->word()],
             'ip_address' => fake()->ipv4(),
             'user_agent' => fake()->userAgent(),

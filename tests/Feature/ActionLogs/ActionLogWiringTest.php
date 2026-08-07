@@ -30,6 +30,7 @@ class ActionLogWiringTest extends TestCase
             'password' => 'password',
         ])->assertRedirect('/');
 
+        $this->assertDatabaseCount('action_logs', 1);
         $this->assertDatabaseHas('action_logs', [
             'actor_id' => $user->id,
             'action' => 'auth.login',
@@ -44,6 +45,7 @@ class ActionLogWiringTest extends TestCase
 
         $this->actingAs($user)->post(route('logout'));
 
+        $this->assertDatabaseCount('action_logs', 1);
         $this->assertDatabaseHas('action_logs', [
             'actor_id' => $user->id,
             'action' => 'auth.logout',

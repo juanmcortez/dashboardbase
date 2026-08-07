@@ -8,7 +8,6 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\PasswordResetLinkSent;
-use Illuminate\Events\Dispatcher;
 use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationConfirmed;
 use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
@@ -16,18 +15,6 @@ use Laravel\Fortify\Events\TwoFactorAuthenticationEnabled;
 
 class ActionLogSubscriber
 {
-    public function subscribe(Dispatcher $events): void
-    {
-        $events->listen(Login::class, [self::class, 'handleLogin']);
-        $events->listen(Logout::class, [self::class, 'handleLogout']);
-        $events->listen(PasswordResetLinkSent::class, [self::class, 'handlePasswordResetLinkSent']);
-        $events->listen(PasswordReset::class, [self::class, 'handlePasswordReset']);
-        $events->listen(TwoFactorAuthenticationEnabled::class, [self::class, 'handleTwoFactorEnabled']);
-        $events->listen(TwoFactorAuthenticationDisabled::class, [self::class, 'handleTwoFactorDisabled']);
-        $events->listen(TwoFactorAuthenticationConfirmed::class, [self::class, 'handleTwoFactorConfirmed']);
-        $events->listen(RecoveryCodesGenerated::class, [self::class, 'handleRecoveryCodesGenerated']);
-    }
-
     public function handleLogin(Login $event): void
     {
         if ($event->user instanceof User) {
