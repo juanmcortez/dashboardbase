@@ -32,30 +32,27 @@ class RoleAuthorizationTest extends TestCase
 
     public function test_admin_does_not_bypass_unassigned_permission_check(): void
     {
-        Permission::findOrCreate('manage-settings');
+        Permission::findOrCreate('manage-users');
 
         $admin = User::factory()->withRole('admin')->create();
 
-        $this->assertFalse($admin->can('manage-settings'));
-        $this->assertFalse(Gate::forUser($admin)->check('manage-settings'));
+        $this->assertFalse($admin->can('manage-users'));
+        $this->assertFalse(Gate::forUser($admin)->check('manage-users'));
     }
 
     public function test_user_does_not_bypass_unassigned_permission_check(): void
     {
-        Permission::findOrCreate('manage-settings');
+        Permission::findOrCreate('manage-users');
 
         $user = User::factory()->withRole('user')->create();
 
-        $this->assertFalse($user->can('manage-settings'));
-        $this->assertFalse(Gate::forUser($user)->check('manage-settings'));
+        $this->assertFalse($user->can('manage-users'));
+        $this->assertFalse(Gate::forUser($user)->check('manage-users'));
     }
 
     public function test_admin_can_access_assigned_permission(): void
     {
-        $permission = Permission::findOrCreate('manage-settings');
-
         $admin = User::factory()->withRole('admin')->create();
-        $admin->givePermissionTo($permission);
 
         $this->assertTrue($admin->can('manage-settings'));
     }

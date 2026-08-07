@@ -18,6 +18,17 @@
                 <a href="{{ url('/') }}" class="text-lg font-semibold">{{ config('app.name') }}</a>
 
                 <div class="flex items-center gap-4 text-sm">
+                    <a href="{{ route('profile.edit') }}" class="underline underline-offset-4 hover:text-[#1b1b18] dark:hover:text-[#EDEDEC]">
+                        {{ __('Profile') }}
+                    </a>
+                    <a href="{{ route('settings.edit') }}" class="underline underline-offset-4 hover:text-[#1b1b18] dark:hover:text-[#EDEDEC]">
+                        {{ __('Settings') }}
+                    </a>
+                    @can('manage-settings')
+                        <a href="{{ route('admin.settings.index') }}" class="underline underline-offset-4 hover:text-[#1b1b18] dark:hover:text-[#EDEDEC]">
+                            {{ __('Admin settings') }}
+                        </a>
+                    @endcan
                     <span class="text-[#706f6c] dark:text-[#A1A09A]">{{ auth()->user()->username }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
